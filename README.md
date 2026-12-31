@@ -2,7 +2,7 @@
 
 **少一点，但每一件都是必要的。**
 
-做给开发者和 AI Agent 的十一件小工具。同一套判据：先删掉没用的，再让剩下的东西各自可验证。
+做给开发者和 AI Agent 的十二件小工具。同一套判据：先删掉没用的，再让剩下的东西各自可验证。
 
 ## 项目
 
@@ -19,12 +19,13 @@
 | **[fresh-clone](https://github.com/Kjiwoo-enmikseu/fresh-clone)** | 干净克隆验收：只把 git 跟踪的文件复制到临时目录，真跑安装和测试，指出那个「本机有、git 没有」的文件；不跑代码时先做静态扫描。 | [实测 12 个仓库](https://kjiwoo-enmikseu.github.io/fresh-clone/benchmark.html) |
 | **[skill-cost](https://github.com/Kjiwoo-enmikseu/skill-cost)** | 安装前试算技能成本：每轮常驻 token、触发时的正文 token、附带文件体积，以及与已装技能的触发重叠；只下 tarball，不安装、不执行技能代码。 | [真实目录实测](https://kjiwoo-enmikseu.github.io/skill-cost/catalog.html) |
 | **[agent-guard](https://github.com/Kjiwoo-enmikseu/agent-guard)** | AI 自检入口（Agent Skill）：看一眼项目结构，挑出该跑哪几项体检，逐条跑完再分三级汇报。 | [样例计划](https://kjiwoo-enmikseu.github.io/agent-guard/sample-plan.html) |
+| **[vibe-intake](https://github.com/Kjiwoo-enmikseu/vibe-intake)** | 想法接诊（Agent Skill + 检查器）：把说不清楚的口语想法整理成一页开工简报——缺什么、只问 3–5 个带选项的问题、第一版裁到一条主线。 | [样例报告](https://kjiwoo-enmikseu.github.io/vibe-intake/sample-report.html) |
 
-十一个项目均为 MIT 许可。
+十二个项目均为 MIT 许可。
 
 ## 关于
 
-每个仓库都对着一个真会被绊到的地方：`skill-tuner` 管技能之间抢触发，`context-budget` 管每轮对话的固定开销，`mcp-doctor` 在 MCP 服务器起不来时告诉你为什么，`env-doctor` 在部署之前找出环境变量的坑，`perm-audit` 检查 AI 助手被给了多大的权限，`actions-doctor` 在合并工作流之前找出会泄密钥的那几行，`fresh-clone` 在别人克隆之前找出只在你自己机器上存在的文件，`skill-cost` 在装技能之前算出它会占掉多少上下文，`agent-guard` 在交付之前把这八项检查按需挑出来、跑完说清楚，`unwish` 在动手前把需求问清，`web-design-craft` 在动手后把多余的东西删掉。共同的做法是零依赖、默认离线、能进 CI。
+每个仓库都对着一个真会被绊到的地方：`skill-tuner` 管技能之间抢触发，`context-budget` 管每轮对话的固定开销，`mcp-doctor` 在 MCP 服务器起不来时告诉你为什么，`env-doctor` 在部署之前找出环境变量的坑，`perm-audit` 检查 AI 助手被给了多大的权限，`actions-doctor` 在合并工作流之前找出会泄密钥的那几行，`fresh-clone` 在别人克隆之前找出只在你自己机器上存在的文件，`skill-cost` 在装技能之前算出它会占掉多少上下文，`agent-guard` 在交付之前把这八项检查按需挑出来、跑完说清楚，`vibe-intake` 在只有一团想法时先把它问成一页能开工的简报，`unwish` 在动手前把需求问清，`web-design-craft` 在动手后把多余的东西删掉。共同的做法是零依赖、默认离线、能进 CI。
 
 ## 联系
 
