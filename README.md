@@ -2,7 +2,7 @@
 
 **少一点，但每一件都是必要的。**
 
-做给开发者和 AI Agent 的八件小工具。同一套判据：先删掉没用的，再让剩下的东西各自可验证。
+做给开发者和 AI Agent 的九件小工具。同一套判据：先删掉没用的，再让剩下的东西各自可验证。
 
 ## 项目
 
@@ -16,12 +16,13 @@
 | **[env-doctor](https://github.com/Kjiwoo-enmikseu/env-doctor)** | 环境变量体检：代码里读了却没人定义、`.env` 没被 `.gitignore` 挡住或已被 git 跟踪、`.env.example` 漂移、空值、示例文件里的真密钥。 | [样例报告](https://kjiwoo-enmikseu.github.io/env-doctor/sample-report.html) |
 | **[perm-audit](https://github.com/Kjiwoo-enmikseu/perm-audit)** | AI 助手权限体检：15 条规则查出 `Bash(*)`、`rm`/`sudo` 白名单、写整个磁盘、能读 `.env` 与 `~/.ssh`、跳过确认、仓库自带的钩子。 | [样例报告](https://kjiwoo-enmikseu.github.io/perm-audit/sample-report.html) |
 | **[actions-doctor](https://github.com/Kjiwoo-enmikseu/actions-doctor)** | GitHub Actions 工作流体检：11 条规则查出 `pull_request_target` 里 checkout PR 代码、`run:` 里的脚本注入、没锁版本的 action、`write-all` 令牌、写死在文件里的密钥。 | [实测 12 个仓库](https://kjiwoo-enmikseu.github.io/actions-doctor/benchmark.html) |
+| **[fresh-clone](https://github.com/Kjiwoo-enmikseu/fresh-clone)** | 干净克隆验收：只把 git 跟踪的文件复制到临时目录，真跑安装和测试，指出那个「本机有、git 没有」的文件；不跑代码时先做静态扫描。 | [实测 12 个仓库](https://kjiwoo-enmikseu.github.io/fresh-clone/benchmark.html) |
 
-八个项目均为 MIT 许可。
+九个项目均为 MIT 许可。
 
 ## 关于
 
-每个仓库都对着一个真会被绊到的地方：`skill-tuner` 管技能之间抢触发，`context-budget` 管每轮对话的固定开销，`mcp-doctor` 在 MCP 服务器起不来时告诉你为什么，`env-doctor` 在部署之前找出环境变量的坑，`perm-audit` 检查 AI 助手被给了多大的权限，`actions-doctor` 在合并工作流之前找出会泄密钥的那几行，`unwish` 在动手前把需求问清，`web-design-craft` 在动手后把多余的东西删掉。共同的做法是零依赖、默认离线、能进 CI。
+每个仓库都对着一个真会被绊到的地方：`skill-tuner` 管技能之间抢触发，`context-budget` 管每轮对话的固定开销，`mcp-doctor` 在 MCP 服务器起不来时告诉你为什么，`env-doctor` 在部署之前找出环境变量的坑，`perm-audit` 检查 AI 助手被给了多大的权限，`actions-doctor` 在合并工作流之前找出会泄密钥的那几行，`fresh-clone` 在别人克隆之前找出只在你自己机器上存在的文件，`unwish` 在动手前把需求问清，`web-design-craft` 在动手后把多余的东西删掉。共同的做法是零依赖、默认离线、能进 CI。
 
 ## 联系
 
