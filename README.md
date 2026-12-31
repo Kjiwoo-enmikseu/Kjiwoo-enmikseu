@@ -2,7 +2,7 @@
 
 **少一点，但每一件都是必要的。**
 
-做给开发者和 AI Agent 的七件小工具。同一套判据：先删掉没用的，再让剩下的东西各自可验证。
+做给开发者和 AI Agent 的八件小工具。同一套判据：先删掉没用的，再让剩下的东西各自可验证。
 
 ## 项目
 
@@ -15,14 +15,15 @@
 | **[mcp-doctor](https://github.com/Kjiwoo-enmikseu/mcp-doctor)** | MCP 配置体检：15 条规则查出服务器为什么起不来——命令找不到、`${VAR}` 没值、密钥明文、同名被覆盖、Windows 缺 `cmd /c`。 | [样例报告](https://kjiwoo-enmikseu.github.io/mcp-doctor/sample-report.html) |
 | **[env-doctor](https://github.com/Kjiwoo-enmikseu/env-doctor)** | 环境变量体检：代码里读了却没人定义、`.env` 没被 `.gitignore` 挡住或已被 git 跟踪、`.env.example` 漂移、空值、示例文件里的真密钥。 | [样例报告](https://kjiwoo-enmikseu.github.io/env-doctor/sample-report.html) |
 | **[perm-audit](https://github.com/Kjiwoo-enmikseu/perm-audit)** | AI 助手权限体检：15 条规则查出 `Bash(*)`、`rm`/`sudo` 白名单、写整个磁盘、能读 `.env` 与 `~/.ssh`、跳过确认、仓库自带的钩子。 | [样例报告](https://kjiwoo-enmikseu.github.io/perm-audit/sample-report.html) |
+| **[actions-doctor](https://github.com/Kjiwoo-enmikseu/actions-doctor)** | GitHub Actions 工作流体检：11 条规则查出 `pull_request_target` 里 checkout PR 代码、`run:` 里的脚本注入、没锁版本的 action、`write-all` 令牌、写死在文件里的密钥。 | [实测 12 个仓库](https://kjiwoo-enmikseu.github.io/actions-doctor/benchmark.html) |
 
-七个项目均为 MIT 许可。
+八个项目均为 MIT 许可。
 
 ## 关于
 
-每个仓库都对着一个真会被绊到的地方：`skill-tuner` 管技能之间抢触发，`context-budget` 管每轮对话的固定开销，`mcp-doctor` 在 MCP 服务器起不来时告诉你为什么，`env-doctor` 在部署之前找出环境变量的坑，`perm-audit` 检查 AI 助手被给了多大的权限，`unwish` 在动手前把需求问清，`web-design-craft` 在动手后把多余的东西删掉。共同的做法是零依赖、默认离线、能进 CI。
+每个仓库都对着一个真会被绊到的地方：`skill-tuner` 管技能之间抢触发，`context-budget` 管每轮对话的固定开销，`mcp-doctor` 在 MCP 服务器起不来时告诉你为什么，`env-doctor` 在部署之前找出环境变量的坑，`perm-audit` 检查 AI 助手被给了多大的权限，`actions-doctor` 在合并工作流之前找出会泄密钥的那几行，`unwish` 在动手前把需求问清，`web-design-craft` 在动手后把多余的东西删掉。共同的做法是零依赖、默认离线、能进 CI。
 
 ## 联系
 
-- 开 [Issue](https://github.com/Kjiwoo-enmikseu/skill-tuner/issues) 最快，七个仓库都收
+- 开 [Issue](https://github.com/Kjiwoo-enmikseu/skill-tuner/issues) 最快，八个仓库都收
 - 所有仓库：[github.com/Kjiwoo-enmikseu](https://github.com/Kjiwoo-enmikseu?tab=repositories)
