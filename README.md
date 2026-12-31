@@ -2,7 +2,7 @@
 
 **少一点，但每一件都是必要的。**
 
-做给 AI Agent 的五件小工具。同一套判据：先删掉没用的，再让剩下的东西各自可验证。
+做给开发者和 AI Agent 的六件小工具。同一套判据：先删掉没用的，再让剩下的东西各自可验证。
 
 ## 项目
 
@@ -13,14 +13,15 @@
 | **[web-design-craft](https://github.com/Kjiwoo-enmikseu/web-design-craft)** | 减法与母题驱动的网页设计指南，以 2021–2026 真实获奖作品为参照。 | [在线示范](https://kjiwoo-enmikseu.github.io/web-design-craft/) |
 | **[context-budget](https://github.com/Kjiwoo-enmikseu/context-budget)** | 算出 agent 每轮对话先付掉多少上下文：AGENTS.md / CLAUDE.md / Cursor 规则 / 已装技能元信息，附带 6 条审计规则。 | [实测报告](https://kjiwoo-enmikseu.github.io/context-budget/benchmark.html) |
 | **[mcp-doctor](https://github.com/Kjiwoo-enmikseu/mcp-doctor)** | MCP 配置体检：15 条规则查出服务器为什么起不来——命令找不到、`${VAR}` 没值、密钥明文、同名被覆盖、Windows 缺 `cmd /c`。 | [样例报告](https://kjiwoo-enmikseu.github.io/mcp-doctor/sample-report.html) |
+| **[env-doctor](https://github.com/Kjiwoo-enmikseu/env-doctor)** | 环境变量体检：代码里读了却没人定义、`.env` 没被 `.gitignore` 挡住或已被 git 跟踪、`.env.example` 漂移、空值、示例文件里的真密钥。 | [样例报告](https://kjiwoo-enmikseu.github.io/env-doctor/sample-report.html) |
 
-五个项目均为 MIT 许可。
+六个项目均为 MIT 许可。
 
 ## 关于
 
-一个 Skill 目录装了几十个技能之后，会发生三件事：技能互相抢触发、每轮对话先付掉一笔上下文开销、做出来的界面越来越像模板。这几个仓库各管一件——`skill-tuner` 管技能之间，`context-budget` 管每轮固定成本，`mcp-doctor` 在服务器起不来时告诉你为什么，`unwish` 在动手前把需求问清，`web-design-craft` 在动手后把多余的东西删掉。
+每个仓库都对着一个真会被绊到的地方：`skill-tuner` 管技能之间抢触发，`context-budget` 管每轮对话的固定开销，`mcp-doctor` 在 MCP 服务器起不来时告诉你为什么，`env-doctor` 在部署之前找出环境变量的坑，`unwish` 在动手前把需求问清，`web-design-craft` 在动手后把多余的东西删掉。共同的做法是零依赖、默认离线、能进 CI。
 
 ## 联系
 
-- 开 [Issue](https://github.com/Kjiwoo-enmikseu/skill-tuner/issues) 最快，五个仓库都收
+- 开 [Issue](https://github.com/Kjiwoo-enmikseu/skill-tuner/issues) 最快，六个仓库都收
 - 所有仓库：[github.com/Kjiwoo-enmikseu](https://github.com/Kjiwoo-enmikseu?tab=repositories)
