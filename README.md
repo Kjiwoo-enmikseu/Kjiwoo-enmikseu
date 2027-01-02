@@ -1,34 +1,55 @@
 # Kjiwoo-enmikseu
 
-**少一点，但每一件都是必要的。**
+Building small, sharp tools for AI agents — 少一点，但每一件都是必要的。
 
-做给开发者和 AI Agent 的十三件小工具。同一套判据：先删掉没用的，再让剩下的东西各自可验证。
+## 我在做什么
 
-## 项目
+我在重度使用 AI 编程 Agent（Claude Code / Cursor / Codex）的过程中，反复被同一批问题绊倒：技能之间抢触发、上下文被元信息吃掉、MCP 服务器起不来、权限给得太大、工作流泄密钥。于是把这些坑逐个做成体检工具，同一套判据：**零依赖、默认离线、可进 CI、每条结论可验证**。
 
-| 项目 | 是什么 | 入口 |
-| --- | --- | --- |
-| **[skill-tuner](https://github.com/Kjiwoo-enmikseu/skill-tuner)** | Agent Skill 目录体检：路由基准、描述冲突矩阵、常驻 token 预算。零依赖、默认离线、可进 CI。 | [在线报告](https://kjiwoo-enmikseu.github.io/skill-tuner/) |
-| **[unwish](https://github.com/Kjiwoo-enmikseu/unwish)** | 把「许愿式」的一句话想法，问成可验收的规格、分阶段任务与可直接复制的提示词。纯 Markdown Skill。 | [仓库](https://github.com/Kjiwoo-enmikseu/unwish) |
-| **[web-design-craft](https://github.com/Kjiwoo-enmikseu/web-design-craft)** | 减法与母题驱动的网页设计指南，以 2021–2026 真实获奖作品为参照。 | [在线示范](https://kjiwoo-enmikseu.github.io/web-design-craft/) |
-| **[context-budget](https://github.com/Kjiwoo-enmikseu/context-budget)** | 算出 agent 每轮对话先付掉多少上下文：AGENTS.md / CLAUDE.md / Cursor 规则 / 已装技能元信息，附带 6 条审计规则。 | [实测报告](https://kjiwoo-enmikseu.github.io/context-budget/benchmark.html) |
-| **[mcp-doctor](https://github.com/Kjiwoo-enmikseu/mcp-doctor)** | MCP 配置体检：15 条规则查出服务器为什么起不来——命令找不到、`${VAR}` 没值、密钥明文、同名被覆盖、Windows 缺 `cmd /c`。 | [样例报告](https://kjiwoo-enmikseu.github.io/mcp-doctor/sample-report.html) |
-| **[env-doctor](https://github.com/Kjiwoo-enmikseu/env-doctor)** | 环境变量体检：代码里读了却没人定义、`.env` 没被 `.gitignore` 挡住或已被 git 跟踪、`.env.example` 漂移、空值、示例文件里的真密钥。 | [样例报告](https://kjiwoo-enmikseu.github.io/env-doctor/sample-report.html) |
-| **[perm-audit](https://github.com/Kjiwoo-enmikseu/perm-audit)** | AI 助手权限体检：15 条规则查出 `Bash(*)`、`rm`/`sudo` 白名单、写整个磁盘、能读 `.env` 与 `~/.ssh`、跳过确认、仓库自带的钩子。 | [样例报告](https://kjiwoo-enmikseu.github.io/perm-audit/sample-report.html) |
-| **[actions-doctor](https://github.com/Kjiwoo-enmikseu/actions-doctor)** | GitHub Actions 工作流体检：11 条规则查出 `pull_request_target` 里 checkout PR 代码、`run:` 里的脚本注入、没锁版本的 action、`write-all` 令牌、写死在文件里的密钥。 | [实测 12 个仓库](https://kjiwoo-enmikseu.github.io/actions-doctor/benchmark.html) |
-| **[fresh-clone](https://github.com/Kjiwoo-enmikseu/fresh-clone)** | 干净克隆验收：只把 git 跟踪的文件复制到临时目录，真跑安装和测试，指出那个「本机有、git 没有」的文件；不跑代码时先做静态扫描。 | [实测 12 个仓库](https://kjiwoo-enmikseu.github.io/fresh-clone/benchmark.html) |
-| **[skill-cost](https://github.com/Kjiwoo-enmikseu/skill-cost)** | 安装前试算技能成本：每轮常驻 token、触发时的正文 token、附带文件体积，以及与已装技能的触发重叠；只下 tarball，不安装、不执行技能代码。 | [真实目录实测](https://kjiwoo-enmikseu.github.io/skill-cost/catalog.html) |
-| **[agent-guard](https://github.com/Kjiwoo-enmikseu/agent-guard)** | AI 自检入口（Agent Skill）：看一眼项目结构，挑出该跑哪几项体检，逐条跑完再分三级汇报。 | [样例计划](https://kjiwoo-enmikseu.github.io/agent-guard/sample-plan.html) |
-| **[vibe-intake](https://github.com/Kjiwoo-enmikseu/vibe-intake)** | 想法接诊（Agent Skill + 检查器）：把说不清楚的口语想法整理成一页开工简报——缺什么、只问 3–5 个带选项的问题、第一版裁到一条主线。 | [样例报告](https://kjiwoo-enmikseu.github.io/vibe-intake/sample-report.html) |
-| **[skill-checkup](https://github.com/Kjiwoo-enmikseu/skill-checkup)** | Skill 装完之后的四问体检：真的够了吗、真的合适吗、真的安全吗、真的有用吗；只读本机会话与技能文件，不执行代码、不上传内容。 | [在线说明](https://kjiwoo-enmikseu.github.io/skill-checkup/) |
+## 旗舰工具
 
-十三个项目均为 MIT 许可。
+### agent-guard
 
-## 关于
+AI 交付前的自检入口：看一眼项目结构，挑出该跑哪几项体检（fresh-clone / Actions / 环境变量 / MCP / 权限 / 上下文预算 / 技能路由 / 技能成本），逐条跑完再分三级汇报。
 
-每个仓库都对着一个真会被绊到的地方：`skill-tuner` 管技能之间抢触发，`context-budget` 管每轮对话的固定开销，`mcp-doctor` 在 MCP 服务器起不来时告诉你为什么，`env-doctor` 在部署之前找出环境变量的坑，`perm-audit` 检查 AI 助手被给了多大的权限，`actions-doctor` 在合并工作流之前找出会泄密钥的那几行，`fresh-clone` 在别人克隆之前找出只在你自己机器上存在的文件，`skill-cost` 在装技能之前算出它会占掉多少上下文，`agent-guard` 在交付之前把这八项检查按需挑出来、跑完说清楚，`vibe-intake` 在只有一团想法时先把它问成一页能开工的简报，`skill-checkup` 在装完技能之后回答「够吗、合适吗、安全吗、有用吗」，`unwish` 在动手前把需求问清，`web-design-craft` 在动手后把多余的东西删掉。共同的做法是零依赖、默认离线、能进 CI。
+- 仓库：https://github.com/Kjiwoo-enmikseu/agent-guard
+- 样例计划：https://kjiwoo-enmikseu.github.io/agent-guard/sample-plan.html
+
+### skill-tuner
+
+Agent Skill 目录体检：路由基准、描述冲突矩阵、常驻 token 预算。已发布到 npm，零依赖、默认离线。
+
+- 仓库：https://github.com/Kjiwoo-enmikseu/skill-tuner
+- 在线报告：https://kjiwoo-enmikseu.github.io/skill-tuner/
+- 快速上手：`npx skill-tuner@latest`
+
+## 实测报告
+
+带着真实数据说话，工具只是报告的可运行附件：
+
+| 报告 | 内容 | 入口 |
+|---|---|---|
+| actions-doctor | 实测 12 个仓库的工作流风险 | https://kjiwoo-enmikseu.github.io/actions-doctor/benchmark.html |
+| fresh-clone | 实测 12 个仓库的干净克隆验收 | https://kjiwoo-enmikseu.github.io/fresh-clone/benchmark.html |
+| context-budget | Agent 每轮固定上下文开销实测 | https://kjiwoo-enmikseu.github.io/context-budget/benchmark.html |
+| skill-cost | 真实 Skill 目录成本实测 | https://kjiwoo-enmikseu.github.io/skill-cost/catalog.html |
+| skill-tuner | 三个公开 Skill 仓库的目录基准 | https://kjiwoo-enmikseu.github.io/skill-tuner/benchmark.html |
+
+## 全部工具（按使用时机）
+
+| 时机 | 工具 |
+|---|---|
+| 动手前把需求问清 | [unwish](https://github.com/Kjiwoo-enmikseu/unwish) · [vibe-intake](https://github.com/Kjiwoo-enmikseu/vibe-intake) |
+| 安装技能前算成本 | [skill-cost](https://github.com/Kjiwoo-enmikseu/skill-cost) |
+| 日常运行体检 | [mcp-doctor](https://github.com/Kjiwoo-enmikseu/mcp-doctor) · [env-doctor](https://github.com/Kjiwoo-enmikseu/env-doctor) · [context-budget](https://github.com/Kjiwoo-enmikseu/context-budget) · [perm-audit](https://github.com/Kjiwoo-enmikseu/perm-audit) · [actions-doctor](https://github.com/Kjiwoo-enmikseu/actions-doctor) |
+| 交付前验收 | [fresh-clone](https://github.com/Kjiwoo-enmikseu/fresh-clone) · [agent-guard](https://github.com/Kjiwoo-enmikseu/agent-guard) |
+| 装完技能后回看 | [skill-checkup](https://github.com/Kjiwoo-enmikseu/skill-checkup) |
+| 设计做减法 | [web-design-craft](https://github.com/Kjiwoo-enmikseu/web-design-craft) |
+
+另有 [phone-pilot](https://github.com/Kjiwoo-enmikseu/phone-pilot)：安卓本地 BYOK 手机操作智能体（无障碍读屏 + 视觉模型 + 敏感确认闸门）。
+
+所有项目均为 MIT 许可。
 
 ## 联系
 
-- 开 [Issue](https://github.com/Kjiwoo-enmikseu/skill-tuner/issues) 最快，所有仓库都收
-- 所有仓库：[github.com/Kjiwoo-enmikseu](https://github.com/Kjiwoo-enmikseu?tab=repositories)
+开 [Issue](https://github.com/Kjiwoo-enmikseu/agent-guard/issues) 最快，所有仓库都收。
